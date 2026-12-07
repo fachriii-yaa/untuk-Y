@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"
+    />
+    <title>Untuk Y — Dari Aryy</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Playfair+Display:ital,wght@0,600;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <!-- Audio BGM (otomatis diputar saat layar pertama diketuk) -->
+    <audio id="bgm" src="bgm.mp3" loop preload="auto"></audio>
+
+    <!-- Tombol Kontrol Musik -->
+    <button
+      id="musicToggle"
+      class="music-btn music-hidden"
+      aria-label="Putar atau jeda musik"
+    >
+      <span id="musicIcon">🎵</span>
+    </button>
+
+    <!-- Canvas Efek Kelopak Bunga -->
+    <canvas id="petalCanvas"></canvas>
+
+    <main class="app-container">
+      <!-- ==================== HALAMAN 1: COVER HATI BUNGA ==================== -->
+      <section id="stage1" class="stage active">
+        <div class="heart-wrapper" id="heartWrapper">
+          <div id="heartWreath" class="heart-wreath"></div>
+          <div class="heart-text">
+            <h1 class="script-title">untuk<br /><span>Y</span></h1>
+            <p class="from-label">dari Aryy</p>
+          </div>
+        </div>
+        <p class="tap-hint">Klik disini</p>
+      </section>
+
+      <!-- ==================== HALAMAN 2: TIRAI KAIN ==================== -->
+      <section id="stage2" class="stage cream-stage">
+        <div class="corner-floral" aria-hidden="true"></div>
+
+        <div class="curtain-stage-content">
+          <div class="gold-frame single-frame">
+            <div class="frame-inner">
+              <img
+                src="yy.jpeg"
+                alt="Foto Y"
+                class="photo-target blurred-preview"
+                id="stage2Photo"
+                onerror="
+                  this.src =
+                    'data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22400%22 height=%22500%22 viewBox=%220 0 400 500%22><rect width=%22400%22 height=%22500%22 fill=%22%23e6ddd0%22/><text x=%2250%25%22 y=%2250%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 fill=%22%238a7962%22 font-family=%22sans-serif%22 font-size=%2220%22>Letakkan foto.jpg di folder</text></svg>'
+                "
+              />
+
+              <!-- Kain Sutra Penutup -->
+              <div class="silk-cloth" id="silkCloth">
+                <div class="silk-fold fold-1"></div>
+                <div class="silk-fold fold-2"></div>
+                <div class="silk-fold fold-3"></div>
+              </div>
+            </div>
+
+            <div class="frame-tag">buat Y</div>
+          </div>
+
+          <div class="story-caption">
+            <p class="handwritten">
+              kamu kirim foto, terus nanya:
+              <em>"jelek bgt ya aku hari ini"</em>
+            </p>
+            <p class="handwritten highlight-line">
+              aku nggak jawab. aku bikin ini.
+            </p>
+          </div>
+
+          <button id="openCurtainBtn" class="gold-btn">buka kainnya</button>
+        </div>
+      </section>
+
+      <!-- ==================== HALAMAN 3: KACA BEREMBUN ==================== -->
+      <section id="stageFog" class="stage cream-stage">
+        <div class="corner-floral" aria-hidden="true"></div>
+
+        <div class="fog-stage-content">
+          <div class="stage-title-sm">
+            <span>KACANYA BEREMBUN</span>
+            <div class="botanical-divider-sm" aria-hidden="true">❦</div>
+          </div>
+
+          <div class="gold-frame single-frame fog-frame">
+            <div class="frame-inner" id="fogFrameInner">
+              <div class="original-photo-container">
+                <img
+                  src="yy.jpeg"
+                  alt="Foto Y"
+                  class="photo-target"
+                  id="foggedPhoto"
+                  onerror="
+                    this.src =
+                      'data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22400%22 height=%22500%22 viewBox=%220 0 400 500%22><rect width=%22400%22 height=%22500%22 fill=%22%23e6ddd0%22/></svg>'
+                  "
+                />
+
+                <!-- 1 Bubble Teks di Bagian Bawah -->
+                <div class="speech-bubble bottom-bubble" id="fogBubble">
+                  senyum pertama yang aku lihat hari ini :)
+                </div>
+              </div>
+
+              <!-- Lapisan Embun yang Diusap -->
+              <canvas id="fogCanvas"></canvas>
+            </div>
+          </div>
+
+          <div class="fog-footer">
+            <!-- Teks saat kaca masih berembun -->
+            <p id="fogTextPrompt" class="handwritten fog-hint">
+              berembun lagi... usap dulu ya
+            </p>
+
+            <!-- Teks & tombol yang muncul setelah embun terhapus -->
+            <div id="fogClearedState" class="fog-cleared-box">
+              <p class="fog-sub-note">ini kamu, dari sini.</p>
+              <p class="handwritten highlight-line">
+                dan nggak ada satu pun yang jelek.
+              </p>
+              <button id="nextFromFogBtn" class="gold-btn">terus?</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== HALAMAN 4: DUA CERMIN ==================== -->
+      <section id="stage3" class="stage cream-stage">
+        <div class="corner-floral" aria-hidden="true"></div>
+
+        <div class="mirror-stage-content">
+          <div class="top-banner-card">
+            <span class="banner-kicker">KACA YANG ARYY PAKAI</span>
+            <h2 class="banner-headline">yang aku lihat tiap hari.</h2>
+          </div>
+
+          <p class="mirror-question">Kaca yang mana yang kamu percaya?</p>
+          <div class="botanical-divider" aria-hidden="true">❦</div>
+
+          <div class="mirrors-grid">
+            <!-- Cermin Kiri -->
+            <div class="mirror-column">
+              <div class="gold-frame mirror-frame dim-mirror">
+                <div class="frame-inner">
+                  <img
+                    src="yy.jpeg"
+                    alt="Versi menurutmu"
+                    class="photo-target"
+                    onerror="
+                      this.src =
+                        'data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22400%22 height=%22500%22 viewBox=%220 0 400 500%22><rect width=%22400%22 height=%22500%22 fill=%22%23cfc5b6%22/></svg>'
+                    "
+                  />
+                </div>
+              </div>
+              <div class="mirror-caption">
+                <span class="caption-label">YANG BIASANYA KAMU BILANG</span>
+                <p class="handwritten-sm">jelek bgt aku hari ini</p>
+              </div>
+            </div>
+
+            <!-- Cermin Kanan -->
+            <div class="mirror-column">
+              <div class="gold-frame mirror-frame bright-mirror">
+                <div class="frame-inner">
+                  <img
+                    src="yy.jpeg"
+                    alt="Versi yang aku lihat"
+                    class="photo-target"
+                    onerror="
+                      this.src =
+                        'data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22400%22 height=%22500%22 viewBox=%220 0 400 500%22><rect width=%22400%22 height=%22500%22 fill=%22%23f2eadc%22/></svg>'
+                    "
+                  />
+                </div>
+              </div>
+              <div class="mirror-caption">
+                <span class="caption-label">YANG AKU LIHAT</span>
+                <p class="handwritten-sm">yang aku lihat pertama tiap hari.</p>
+              </div>
+            </div>
+          </div>
+
+          <p class="mirror-footer-note">
+            kaca yang kanan yang aku pakai tiap hari.
+          </p>
+
+          <button id="nextToLetterBtn" class="gold-btn">lanjut</button>
+        </div>
+      </section>
+
+      <!-- ==================== HALAMAN 5: SURAT PESAN SINGKAT ==================== -->
+      <section id="stage4" class="stage cream-stage">
+        <div class="corner-floral" aria-hidden="true"></div>
+
+        <div class="letter-card">
+          <div class="letter-ornament">✿</div>
+          <h2 class="letter-greeting">Untuk Y,</h2>
+
+          <div class="letter-body" id="letterBody">
+            <p>
+              Lain kali kalau kamu ngerasa muka kamu lagi berantakan atau nggak
+              siap difoto, ingat halaman ini ya.
+            </p>
+            <p>
+              Kamu nggak pernah perlu nunggu rapi dulu buat kelihatan cantik.
+              Versi kamu yang paling apa adanya justru selalu jadi hal favorit
+              yang paling enak dilihat.
+            </p>
+            <p>
+              Makasih udah selalu jadi alasan hariku mulai dengan senyum, hehe.
+            </p>
+          </div>
+
+          <div class="letter-signoff">
+            <span>dari yang selalu milih kaca kanan,</span>
+            <strong>Aryy</strong>
+          </div>
+
+          <button id="replayBtn" class="outline-gold-btn">putar ulang</button>
+        </div>
+      </section>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>

@@ -1,0 +1,765 @@
+:root {
+  --bg-dark: #181214;
+  --bg-cream: #f5f0e6;
+  --bg-cream-deep: #e8dfd0;
+  --gold-primary: #c5a059;
+  --gold-dark: #9e7b36;
+  --gold-light: #e5cb90;
+  --text-dark: #2c241e;
+  --text-muted: #6e6257;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  font-family: "Plus Jakarta Sans", sans-serif;
+  background-color: var(--bg-dark);
+  color: var(--text-dark);
+  min-height: 100dvh;
+  overflow: hidden;
+  user-select: none;
+}
+
+/* Canvas Kelopak Bunga */
+#petalCanvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 50;
+}
+
+/* Tombol Musik */
+.music-btn {
+  position: fixed;
+  top: 18px;
+  right: 18px;
+  z-index: 60;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1px solid rgba(197, 160, 89, 0.55);
+  background: rgba(24, 18, 20, 0.65);
+  backdrop-filter: blur(6px);
+  color: #fff;
+  font-size: 16px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition:
+    transform 0.25s ease,
+    opacity 0.4s ease;
+}
+
+.music-btn:hover {
+  transform: scale(1.08);
+}
+
+.music-btn.music-hidden {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.music-btn.playing #musicIcon {
+  animation: spinSlow 5s linear infinite;
+}
+
+@keyframes spinSlow {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ==================== STAGE TRANSITION (CROSSFADE MULUS) ==================== */
+.app-container {
+  position: relative;
+  width: 100%;
+  min-height: 100dvh;
+  background-color: var(--bg-dark);
+}
+
+.stage {
+  position: absolute;
+  inset: 0;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 24px 20px;
+  opacity: 0;
+  pointer-events: none;
+  z-index: 1;
+  transition: opacity 0.75s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.stage.active {
+  opacity: 1;
+  pointer-events: auto;
+  z-index: 3;
+}
+
+.stage.leaving {
+  opacity: 0;
+  pointer-events: none;
+  z-index: 2;
+}
+
+/* Semua halaman setelah cover memakai background krem */
+.cream-stage {
+  background: linear-gradient(
+    165deg,
+    var(--bg-cream) 0%,
+    var(--bg-cream-deep) 100%
+  );
+}
+
+/* ==================== STAGE 1: COVER ==================== */
+#stage1 {
+  background: radial-gradient(circle at center, #261b1e 0%, #140f11 100%);
+  cursor: pointer;
+}
+
+.heart-wrapper {
+  position: relative;
+  width: 360px;
+  height: 350px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: floatGentle 4s ease-in-out infinite;
+}
+
+.heart-wreath {
+  position: absolute;
+  inset: 0;
+}
+
+.flower-dot {
+  position: absolute;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  box-shadow:
+    inset 0 0 0 3px rgba(255, 255, 255, 0.2),
+    0 4px 10px rgba(0, 0, 0, 0.45);
+}
+
+.flower-dot::after {
+  content: "";
+  position: absolute;
+  inset: 32%;
+  border-radius: 50%;
+  background: rgba(255, 232, 200, 0.75);
+}
+
+.heart-text {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  margin-top: 6px;
+}
+
+.script-title {
+  font-family: "Playfair Display", serif;
+  font-style: italic;
+  font-weight: 500;
+  font-size: 2rem;
+  line-height: 1.05;
+  color: #f7efe6;
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.6);
+}
+
+.script-title span {
+  font-size: 2.55rem;
+}
+
+.from-label {
+  margin-top: 12px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.24em;
+  color: #d9a7b0;
+}
+
+.tap-hint {
+  position: absolute;
+  bottom: 42px;
+  font-size: 0.85rem;
+  letter-spacing: 0.06em;
+  color: rgba(245, 235, 224, 0.55);
+  animation: pulseHint 2.2s ease-in-out infinite;
+}
+
+@keyframes floatGentle {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-7px);
+  }
+}
+
+@keyframes pulseHint {
+  0%,
+  100% {
+    opacity: 0.35;
+  }
+  50% {
+    opacity: 0.95;
+  }
+}
+
+/* ==================== ORNAMEN & BINGKAI EMAS ==================== */
+.corner-floral {
+  position: absolute;
+  top: -30px;
+  left: -30px;
+  width: 220px;
+  height: 220px;
+  background:
+    radial-gradient(
+      circle at 35% 35%,
+      rgba(185, 168, 148, 0.24) 0%,
+      transparent 60%
+    ),
+    radial-gradient(
+      circle at 65% 25%,
+      rgba(185, 168, 148, 0.18) 0%,
+      transparent 50%
+    ),
+    radial-gradient(
+      circle at 25% 70%,
+      rgba(185, 168, 148, 0.2) 0%,
+      transparent 55%
+    );
+  pointer-events: none;
+}
+
+.gold-frame {
+  position: relative;
+  padding: 9px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #dec083 0%, #b58d46 50%, #e4ca94 100%);
+  box-shadow:
+    0 12px 28px rgba(64, 48, 24, 0.16),
+    inset 0 0 0 2px rgba(255, 250, 238, 0.65);
+}
+
+.gold-frame::before {
+  content: "";
+  position: absolute;
+  inset: 4px;
+  border: 1px solid rgba(255, 248, 232, 0.75);
+  border-radius: 7px;
+  pointer-events: none;
+  z-index: 6;
+}
+
+.frame-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 5px;
+  overflow: hidden;
+  background: #dfd5c5;
+}
+
+.photo-target {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition:
+    filter 1.1s ease,
+    transform 1.1s ease;
+}
+
+/* ==================== STAGE 2: TIRAI KAIN ==================== */
+.curtain-stage-content {
+  width: 100%;
+  max-width: 390px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  z-index: 2;
+}
+
+.single-frame {
+  width: 228px;
+  height: 278px;
+  margin-bottom: 22px;
+}
+
+.blurred-preview {
+  filter: blur(7px) brightness(0.95);
+  transform: scale(1.05);
+}
+
+.blurred-preview.revealed {
+  filter: blur(0px) brightness(1.03);
+  transform: scale(1);
+}
+
+.silk-cloth {
+  position: absolute;
+  inset: -6px;
+  z-index: 3;
+  background: linear-gradient(
+    145deg,
+    rgba(248, 243, 236, 0.97) 0%,
+    rgba(235, 223, 212, 0.96) 45%,
+    rgba(244, 235, 228, 0.98) 100%
+  );
+  box-shadow: 0 10px 25px rgba(80, 62, 44, 0.25);
+  transition:
+    transform 1.25s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 1s ease;
+  overflow: hidden;
+}
+
+.silk-fold {
+  position: absolute;
+  inset: -20%;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(214, 193, 179, 0.45) 0%,
+    rgba(255, 255, 255, 0.6) 45%,
+    transparent 75%
+  );
+}
+
+.fold-1 {
+  transform: rotate(-18deg) translate(-12%, -10%);
+}
+
+.fold-2 {
+  transform: rotate(22deg) translate(14%, 8%);
+}
+
+.fold-3 {
+  transform: rotate(-8deg) translate(0%, 18%);
+}
+
+.silk-cloth.opened {
+  transform: translateY(-108%) scale(0.94) rotate(-3deg);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.frame-tag {
+  position: absolute;
+  bottom: -14px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 7;
+  background: #faf6ef;
+  border: 1px solid rgba(197, 160, 89, 0.45);
+  padding: 5px 18px;
+  border-radius: 10px;
+  font-family: "Caveat", cursive;
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--text-dark);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  white-space: nowrap;
+}
+
+.story-caption {
+  margin-top: 10px;
+  margin-bottom: 24px;
+}
+
+.handwritten {
+  font-family: "Caveat", cursive;
+  font-size: 1.38rem;
+  line-height: 1.35;
+  color: #4a3f35;
+}
+
+.highlight-line {
+  margin-top: 6px;
+  font-size: 1.48rem;
+  font-weight: 700;
+  color: #5e382e;
+}
+
+/* Tombol Emas */
+.gold-btn {
+  border: none;
+  padding: 12px 34px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #cca65e 0%, #aa833b 100%);
+  color: #23190d;
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 0.92rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  cursor: pointer;
+  box-shadow:
+    0 6px 16px rgba(158, 123, 54, 0.35),
+    inset 0 1px 0 rgba(255, 255, 255, 0.45);
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.gold-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(158, 123, 54, 0.45);
+}
+
+.gold-btn:active {
+  transform: translateY(0);
+}
+
+/* ==================== STAGE 3: KACA BEREMBUN ==================== */
+.fog-stage-content {
+  width: 100%;
+  max-width: 390px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  z-index: 2;
+}
+
+.stage-title-sm {
+  margin-bottom: 16px;
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  color: #4f4238;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.botanical-divider-sm {
+  font-size: 0.95rem;
+  color: var(--gold-dark);
+  margin-top: 4px;
+  opacity: 0.75;
+}
+
+.fog-frame {
+  margin-bottom: 18px;
+}
+
+.original-photo-container {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+#fogCanvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 4;
+  cursor: grab;
+  touch-action: none;
+  transition: opacity 0.8s ease;
+}
+
+#fogCanvas:active {
+  cursor: grabbing;
+}
+
+#fogCanvas.cleared {
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* 1 Bubble Teks di Bawah Foto */
+.speech-bubble.bottom-bubble {
+  position: absolute;
+  bottom: 14px;
+  left: 12px;
+  right: 12px;
+  z-index: 2;
+  background: rgba(255, 253, 249, 0.92);
+  border: 1px solid rgba(197, 160, 89, 0.38);
+  border-radius: 16px;
+  border-bottom-left-radius: 4px;
+  padding: 8px 12px;
+  font-family: "Caveat", cursive;
+  font-size: 1.12rem;
+  line-height: 1.2;
+  color: #3b3129;
+  text-align: center;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.12);
+  pointer-events: none;
+  opacity: 0;
+  transform: translateY(8px);
+  transition:
+    opacity 0.8s ease,
+    transform 0.8s ease;
+}
+
+.speech-bubble.bottom-bubble.revealed {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.fog-footer {
+  min-height: 105px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+}
+
+.fog-hint {
+  color: #5c5045;
+  animation: pulseHint 2.2s ease-in-out infinite;
+}
+
+.fog-cleared-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  opacity: 0;
+  transform: translateY(8px);
+  pointer-events: none;
+  transition:
+    opacity 0.75s ease,
+    transform 0.75s ease;
+}
+
+.fog-cleared-box.visible {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+.fog-sub-note {
+  font-size: 0.85rem;
+  color: #6b5f52;
+  margin-bottom: 2px;
+}
+
+.fog-cleared-box .gold-btn {
+  margin-top: 16px;
+}
+
+/* ==================== STAGE 4: DUA CERMIN ==================== */
+.mirror-stage-content {
+  width: 100%;
+  max-width: 420px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  z-index: 2;
+}
+
+.top-banner-card {
+  width: 100%;
+  background: #1e1817;
+  border: 1px solid var(--gold-primary);
+  border-radius: 10px;
+  padding: 12px 16px;
+  margin-bottom: 18px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.16);
+  text-align: left;
+}
+
+.banner-kicker {
+  display: block;
+  font-size: 0.65rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  color: #d6b676;
+  margin-bottom: 4px;
+}
+
+.banner-headline {
+  font-family: "Playfair Display", serif;
+  font-style: italic;
+  font-size: 1.22rem;
+  font-weight: 600;
+  color: #ffffff;
+}
+
+.mirror-question {
+  font-family: "Cormorant Garamond", serif;
+  font-size: 1.32rem;
+  font-weight: 600;
+  color: #362d26;
+}
+
+.botanical-divider {
+  font-size: 1rem;
+  color: var(--gold-dark);
+  margin: 4px 0 16px;
+  letter-spacing: 0.3em;
+}
+
+.mirrors-grid {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  margin-bottom: 16px;
+}
+
+.mirror-column {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.mirror-frame {
+  width: 100%;
+  aspect-ratio: 3 / 3.7;
+  margin-bottom: 10px;
+  transition:
+    transform 0.35s ease,
+    box-shadow 0.35s ease;
+}
+
+.dim-mirror .photo-target {
+  filter: brightness(0.66) contrast(0.92) saturate(0.82);
+}
+
+.bright-mirror {
+  box-shadow:
+    0 12px 26px rgba(197, 160, 89, 0.34),
+    0 0 0 2px rgba(229, 203, 144, 0.65);
+}
+
+.bright-mirror .photo-target {
+  filter: brightness(1.07) contrast(1.04) saturate(1.08);
+}
+
+.bright-mirror:hover {
+  transform: translateY(-3px);
+}
+
+.caption-label {
+  display: block;
+  font-size: 0.6rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: #6b5f52;
+  margin-bottom: 3px;
+}
+
+.handwritten-sm {
+  font-family: "Caveat", cursive;
+  font-size: 1.12rem;
+  line-height: 1.2;
+  color: #3b3129;
+}
+
+.mirror-footer-note {
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: #5b5045;
+  margin-bottom: 18px;
+}
+
+/* ==================== STAGE 5: SURAT PESAN SINGKAT ==================== */
+.letter-card {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 400px;
+  background: rgba(252, 249, 242, 0.94);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(197, 160, 89, 0.55);
+  border-radius: 16px;
+  padding: 28px 24px 24px;
+  box-shadow:
+    0 16px 38px rgba(72, 54, 30, 0.14),
+    inset 0 0 0 4px rgba(245, 238, 224, 0.8);
+  text-align: center;
+}
+
+.letter-ornament {
+  font-size: 1.35rem;
+  color: var(--gold-primary);
+  margin-bottom: 6px;
+}
+
+.letter-greeting {
+  font-family: "Playfair Display", serif;
+  font-style: italic;
+  font-size: 1.65rem;
+  color: #3d2e22;
+  margin-bottom: 14px;
+}
+
+.letter-body {
+  text-align: left;
+  font-family: "Cormorant Garamond", serif;
+  font-size: 1.16rem;
+  line-height: 1.62;
+  color: #3b3129;
+}
+
+.letter-body p {
+  margin-bottom: 12px;
+  opacity: 0;
+  transform: translateY(8px);
+  transition:
+    opacity 0.8s ease,
+    transform 0.8s ease;
+}
+
+.letter-body p.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.letter-signoff {
+  margin-top: 16px;
+  margin-bottom: 20px;
+  text-align: right;
+  font-family: "Caveat", cursive;
+  font-size: 1.3rem;
+  color: #6a5644;
+}
+
+.letter-signoff strong {
+  display: block;
+  font-family: "Playfair Display", serif;
+  font-style: italic;
+  font-size: 1.35rem;
+  color: #3d2e22;
+}
+
+.outline-gold-btn {
+  background: transparent;
+  border: 1px solid var(--gold-primary);
+  color: #6d5323;
+  padding: 9px 24px;
+  border-radius: 999px;
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.25s ease;
+}
+
+.outline-gold-btn:hover {
+  background: rgba(197, 160, 89, 0.15);
+}
+
+@media (max-width: 375px) {
+  .heart-wrapper {
+    transform: scale(0.88);
+  }
+}
